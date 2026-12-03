@@ -95,16 +95,6 @@ PNTR_PHYSFS_API bool pntr_physfs_save_file(const char *fileName, const void *dat
 #ifndef PNTR_PHYSFS_IMPLEMENTATION_ONCE
 #define PNTR_PHYSFS_IMPLEMENTATION_ONCE
 
-#include <stddef.h> // NULL, size_t
-
-#ifndef PNTR_LOAD_FILE
-    #define PNTR_LOAD_FILE pntr_physfs_load_file
-#endif
-
-#ifndef PNTR_SAVE_FILE
-    #define PNTR_SAVE_FILE pntr_physfs_save_file
-#endif
-
 #ifndef PNTR_PHYSFS_PHYSFS_H
 #define PNTR_PHYSFS_PHYSFS_H "physfs.h"
 #endif
