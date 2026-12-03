@@ -49,6 +49,9 @@ int main(void) {
     // Mount the resources directory as "res"
     CHECK(PHYSFS_mount("resources", "res", 1) != 0);
 
+    // Mount the zip archive of the same resources as "zip"
+    CHECK(PHYSFS_mount("resources/resources.zip", "zip", 1) != 0);
+
     // Create an empty file to load.
     PHYSFS_File* emptyHandle = PHYSFS_openWrite("empty.bin");
     CHECK(emptyHandle != NULL);
@@ -83,6 +86,14 @@ int main(void) {
     pntr_image* image = pntr_load_image("res/image.png");
     CHECK(image != NULL);
     CHECK(pntr_get_error_code() == PNTR_ERROR_NONE);
+
+    // Load the same image from inside the zip archive.
+    pntr_image* zipImage = pntr_load_image("zip/image.png");
+    CHECK(zipImage != NULL);
+    CHECK(pntr_get_error_code() == PNTR_ERROR_NONE);
+    CHECK(zipImage->width == image->width);
+    CHECK(zipImage->height == image->height);
+    pntr_unload_image(zipImage);
 
     // Manipulate the image
     pntr_draw_circle_fill(image, image->width / 2, image->height / 2, 50, PNTR_BLUE);
