@@ -91,13 +91,17 @@ int main(void) {
     CHECK(pntr_save_image(image, "output.png"));
     CHECK(pntr_get_error_code() == PNTR_ERROR_NONE);
 
+    // Load the saved image back through PhysFS, to make sure what was written is a valid image.
+    pntr_image* saved = pntr_load_image("res/output.png");
+    CHECK(saved != NULL);
+    CHECK(pntr_get_error_code() == PNTR_ERROR_NONE);
+    CHECK(saved->width == image->width);
+    CHECK(saved->height == image->height);
+    CHECK(pntr_image_get_color(saved, saved->width / 2, saved->height / 2).value == PNTR_BLUE.value);
+    pntr_unload_image(saved);
+
     // Unload the image.
     pntr_unload_image(image);
-
-    // Make sure the file was written correctly.
-    FILE* file = fopen("resources/output.png", "r");
-    CHECK(file != NULL);
-    fclose(file);
 
     CHECK(PHYSFS_deinit() != 0);
 
