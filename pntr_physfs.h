@@ -135,6 +135,12 @@ PNTR_PHYSFS_API unsigned char* pntr_physfs_load_file(const char *fileName, unsig
         *bytesRead = 0;
     }
 
+    // Match pntr_load_file(), which rejects a missing file name before trying to open it.
+    if (fileName == NULL) {
+        PNTR_PHYSFS_SET_ERROR(PNTR_ERROR_INVALID_ARGS);
+        return NULL;
+    }
+
     // Open up the file.
     PHYSFS_File* handle = PHYSFS_openRead(fileName);
     if (handle == NULL) {

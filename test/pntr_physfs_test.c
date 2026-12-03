@@ -31,6 +31,13 @@ int main(void) {
     CHECK(pntr_load_file("res/image.png", NULL) == NULL);
     CHECK(pntr_get_error_code() == PNTR_ERROR_FAILED_TO_OPEN);
 
+    // A missing file name is rejected as invalid, rather than as a failure to open it.
+    pntr_set_error(PNTR_ERROR_NO_MEMORY);
+    unsigned int nullBytesRead = 1;
+    CHECK(pntr_physfs_load_file(NULL, &nullBytesRead) == NULL);
+    CHECK(nullBytesRead == 0);
+    CHECK(pntr_get_error_code() == PNTR_ERROR_INVALID_ARGS);
+
     // No write directory has been set yet, so the file can't be opened for writing.
     pntr_set_error(PNTR_ERROR_NO_MEMORY);
     CHECK(pntr_save_file("output.png", "pntr_physfs", 11) == false);
