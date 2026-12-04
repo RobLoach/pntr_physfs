@@ -8,6 +8,7 @@ project(pntr_physfs
 
 # pntr_physfs
 add_library(pntr_physfs INTERFACE)
+add_library(pntr_physfs::pntr_physfs ALIAS pntr_physfs)
 target_include_directories(pntr_physfs INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Options
