@@ -35,6 +35,31 @@ int main() {
 }
 ```
 
+## CMake
+
+The `pntr_physfs::pntr_physfs` target only adds the include directory for `pntr_physfs.h`. It doesn't link pntr or PhysFS, so link those too.
+
+``` cmake
+include(FetchContent)
+FetchContent_Declare(pntr
+    GIT_REPOSITORY https://github.com/RobLoach/pntr.git
+    GIT_TAG v0.1.0
+)
+FetchContent_Declare(physfs
+    GIT_REPOSITORY https://github.com/icculus/physfs.git
+    GIT_TAG release-3.2.0
+)
+FetchContent_Declare(pntr_physfs
+    GIT_REPOSITORY https://github.com/RobLoach/pntr_physfs.git
+    GIT_TAG v0.1.2
+)
+FetchContent_MakeAvailable(pntr physfs pntr_physfs)
+
+target_link_libraries(my_app PRIVATE pntr pntr_physfs::pntr_physfs PhysFS::PhysFS)
+```
+
+The tests are only built when pntr_physfs is the top-level project. Set `PNTR_PHYSFS_BUILD_TESTS` to change that.
+
 ## Threads
 
 pntr_physfs holds no state of its own and uses a `PHYSFS_File` handle per call, which is what PhysicsFS asks of its callers. pntr's error state is shared, though: `PNTR_ERROR_STORAGE` defaults to `static`, so every thread reads and writes the same last-reported error. Give it a thread-local storage class when assets are loaded from more than one thread.
